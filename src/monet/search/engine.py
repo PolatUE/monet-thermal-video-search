@@ -9,7 +9,8 @@ from monet.models.clip import ClipModel
 from monet.search.filters import filter_keys
 
 DEFAULT_INDEX = "ViT-B-32__laion2b_s34b_b79k"
-RESULT_COLUMNS = ["rank", "score", "clip", "seg", "video_bas", "video_son", "t_bas", "t_son", "seq", "n_frames"]
+RESULT_COLUMNS = ["rank", "score", "clip", "seg", "video_bas", "video_son", "t_bas", "t_son", "seq", "n_frames",
+                  "altitude", "gimbal_pitch"]
 
 
 class SearchEngine:
@@ -22,8 +23,9 @@ class SearchEngine:
         self.model = ClipModel(self.info["arch"], self.info["pretrained"])
 
         # Segment bilgileri indekste tutulmuyor; clip + seg ile segments.parquet'ten eşleştir
+        # altitude ve gimbal_pitch sonuçta gösterilir (telemetrisiz segmentte NaN)
         seg = pd.read_parquet(OUTPUT_DIR / "segments.parquet")
-        cols = ["clip", "seg", "seq", "video_bas", "yuva", "t_bas", "t_son"]
+        cols = ["clip", "seg", "seq", "video_bas", "yuva", "t_bas", "t_son", "altitude", "gimbal_pitch"]
         self.meta = self.table.merge(seg[cols], on=["clip", "seg"], how="left", validate="one_to_one")
         assert len(self.meta) == len(self.vectors)      # meta'nın i. satırı = vektörlerin i. satırı
         self.meta["video_son"] = self.meta["video_bas"] + self.meta["yuva"] / FPS

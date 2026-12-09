@@ -1,0 +1,21 @@
+{
+  "segment_count": 383,
+  "model": "OpenCLIP ViT-B/32 (LAION-2B)",
+  "languages": ["en"],
+  "sequences": [
+    { "name": "dirtroad_01", "scene": "dirtroad", "has_telemetry": false, "segment_count": 74 },
+    { "name": "dirtroad_04", "scene": "dirtroad", "has_telemetry": true,  "segment_count": 69 },
+    { "name": "dirtroad_05", "scene": "dirtroad", "has_telemetry": true,  "segment_count": 91 },
+    { "name": "dirtroad_06", "scene": "dirtroad", "has_telemetry": true,  "segment_count": 43 },
+    { "name": "dirtroad_07", "scene": "dirtroad", "has_telemetry": true,  "segment_count": 62 },
+    { "name": "runway_01",   "scene": "runway",   "has_telemetry": false, "segment_count": 17 },
+    { "name": "runway_02",   "scene": "runway",   "has_telemetry": false, "segment_count": 27 }
+  ],
+  "fields": [
+    { "name": "altitude_m", "label": "Altitude", "type": "number", "unit": "m", "min": 47.5, "max": 120.0, "values": null, "ops": [">=", "<=", ">", "<"] },
+    { "name": "pitch_deg", "label": "Camera pitch", "type": "number", "unit": "°", "min": -50.0, "max": 19.0, "values": null, "ops": [">=", "<=", ">", "<"] },
+    { "name": "sun_elev_deg", "label": "Sun elevation", "type": "number", "unit": "°", "min": -9.67, "max": 17.94, "values": null, "ops": [">=", "<=", ">", "<"] },
+    { "name": "scene", "label": "Scene", "type": "category", "unit": null, "min": null, "max": null, "values": ["dirtroad", "runway"], "ops": ["="] },
+    { "name": "captured_at_utc", "label": "Captured at", "type": "datetime", "unit": null, "min": "2022-12-13T14:04:42Z", "max": "2022-12-15T13:40:10Z", "values": null, "ops": [">=", "<"] }
+  ]
+}

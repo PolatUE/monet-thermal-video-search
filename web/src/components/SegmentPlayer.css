@@ -1,0 +1,115 @@
+.player {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+/* Video box 4:3 (source 800x600); no filter on the thermal image. */
+.player__screen {
+  aspect-ratio: var(--thumb-ratio);
+  background: var(--media-bg);
+  border: var(--border) solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.player__video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.player__fallback {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-1);
+  width: 100%;
+  height: 100%;
+  background: var(--bg);
+  font-size: var(--fs-13);
+  color: var(--text-2);
+}
+
+.player__fallback-sub {
+  font-size: var(--fs-11);
+}
+
+.player__controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+}
+
+.player__toggle {
+  min-width: var(--toggle-w);
+  height: var(--chip-h);
+  padding: 0 var(--sp-3);
+  background: var(--surface-2);
+  border: var(--border) solid var(--line-strong);
+  border-radius: var(--radius);
+  font-size: var(--fs-12);
+  color: var(--text);
+  transition: border-color var(--dur) var(--ease);
+}
+
+.player__toggle:hover:not(:disabled) {
+  border-color: var(--text-3);
+}
+
+.player__toggle:disabled {
+  cursor: default;
+  color: var(--text-3);
+}
+
+.player__time {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--sp-3);
+  font-size: var(--fs-12);
+}
+
+.player__clock {
+  font-weight: var(--fw-medium);
+  color: var(--text);
+}
+
+.player__range {
+  color: var(--text-2);
+}
+
+.player__buttons {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+/* Loop toggle: pressed (looping the segment) reads as primary text, released as secondary. */
+.player__loop {
+  height: var(--chip-h);
+  padding: 0 var(--sp-3);
+  background: transparent;
+  border: var(--border) solid var(--line);
+  border-radius: var(--radius);
+  font-size: var(--fs-12);
+  color: var(--text-2);
+  transition:
+    border-color var(--dur) var(--ease),
+    color var(--dur) var(--ease);
+}
+
+.player__loop[aria-pressed="true"] {
+  border-color: var(--line-strong);
+  color: var(--text);
+}
+
+.player__loop:hover:not(:disabled) {
+  border-color: var(--text-3);
+}
+
+.player__loop:disabled {
+  cursor: default;
+  color: var(--text-3);
+}

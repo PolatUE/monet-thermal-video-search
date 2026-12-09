@@ -1,0 +1,13 @@
+{
+  "query": null,
+  "translated_query": null,
+  "visual_query": "people walking on a dirt road",
+  "filters": [
+    { "field": "altitude_m", "op": "<", "value": 50, "label": "Altitude < 50 m", "source": "user", "span": null },
+    { "field": "sun_elev_deg", "op": "<", "value": 0, "label": "Sun elevation < 0°", "source": "user", "span": null }
+  ],
+  "total": 383,
+  "candidates": 0,
+  "took_ms": 6,
+  "results": []
+}

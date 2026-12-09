@@ -1,0 +1,28 @@
+.measure {
+  white-space: nowrap;
+}
+
+.measure__value {
+  font-weight: var(--fw-medium);
+  color: var(--text);
+}
+
+/* Unknown value ("—"): muted, behind real values. */
+.measure--unknown .measure__value {
+  font-weight: var(--fw-regular);
+  color: var(--text-3);
+}
+
+/* Separate unit ("m"): small, sans, muted. */
+.measure__unit {
+  margin-left: var(--unit-gap);
+  font-size: var(--fs-11);
+  color: var(--text-2);
+}
+
+/* Attached unit (°, %): same font and size as the value, only the color is muted. */
+.measure__unit--attached {
+  margin-left: 0;
+  font-family: var(--font-mono);
+  font-size: inherit;
+}

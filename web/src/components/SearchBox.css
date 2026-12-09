@@ -1,0 +1,132 @@
+.searchbox {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.searchbox__field {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.searchbox__input {
+  width: 100%;
+  height: var(--search-h);
+  padding: 0 var(--search-tools-w) 0 var(--sp-3);
+  background: var(--surface-2);
+  border: var(--border) solid var(--line);
+  border-radius: var(--radius);
+  font-size: var(--fs-15);
+  color: var(--text);
+  outline: none;
+  transition: border-color var(--dur) var(--ease);
+}
+
+.searchbox__input::placeholder {
+  color: var(--text-3);
+}
+
+.searchbox__input:hover {
+  border-color: var(--line-strong);
+}
+
+.searchbox__input:focus-visible {
+  border-color: var(--accent);
+}
+
+.searchbox__input--error,
+.searchbox__input--error:hover {
+  border-color: var(--danger);
+}
+
+/* Hide the browser's own clear button. */
+.searchbox__input::-webkit-search-cancel-button {
+  appearance: none;
+}
+
+.searchbox__tools {
+  position: absolute;
+  right: var(--sp-2);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+/* EN | TR switch. */
+.searchbox__lang {
+  display: inline-flex;
+  border: var(--border) solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.searchbox__lang-btn {
+  height: var(--kbd-h);
+  padding: 0 var(--sp-1);
+  border: 0;
+  background: transparent;
+  font-size: var(--fs-11);
+  font-weight: var(--fw-medium);
+  color: var(--text-2);
+  transition:
+    color var(--dur) var(--ease),
+    background-color var(--dur) var(--ease);
+}
+
+.searchbox__lang-btn + .searchbox__lang-btn {
+  border-left: var(--border) solid var(--line-strong);
+}
+
+.searchbox__lang-btn:hover {
+  color: var(--text);
+}
+
+.searchbox__lang-btn--on {
+  background: var(--line-strong);
+  color: var(--text);
+}
+
+/* Not offered by the backend yet: visible, not clickable. */
+.searchbox__lang-btn--off,
+.searchbox__lang-btn--off:hover {
+  cursor: default;
+  color: var(--text-3);
+}
+
+.searchbox__kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--kbd-h);
+  height: var(--kbd-h);
+  padding: 0 var(--sp-1);
+  border: var(--border) solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  font-size: var(--fs-11);
+  color: var(--text-2);
+  pointer-events: none;
+}
+
+.searchbox__error {
+  margin: 0;
+  font-size: var(--fs-12);
+  color: var(--danger);
+}
+
+.searchbox__hint {
+  margin: 0;
+  font-size: var(--fs-12);
+  color: var(--text-2);
+}
+
+.searchbox__hint-link {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-size: var(--fs-12);
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: var(--sp-1);
+}

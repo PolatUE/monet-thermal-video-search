@@ -1,0 +1,119 @@
+.fe {
+  position: absolute;
+  top: calc(100% + var(--sp-1));
+  left: 0;
+  z-index: var(--z-popover);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  width: var(--popover-w);
+  padding: var(--sp-3);
+  background: var(--surface);
+  border: var(--border) solid var(--line-strong);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-menu);
+  font-size: var(--fs-12);
+}
+
+.fe__title {
+  font-weight: var(--fw-semibold);
+  color: var(--text);
+}
+
+.fe__row {
+  display: grid;
+  grid-template-columns: var(--fe-label-col) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+.fe__label {
+  color: var(--text-2);
+}
+
+.fe__value {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-width: 0;
+}
+
+.fe__control {
+  width: 100%;
+  min-width: 0;
+  height: var(--chip-h);
+  padding: 0 var(--sp-2);
+  background: var(--surface-2);
+  border: var(--border) solid var(--line);
+  border-radius: var(--radius);
+  font-size: var(--fs-12);
+  color: var(--text);
+  color-scheme: dark;
+  outline: none;
+}
+
+.fe__control:focus-visible {
+  border-color: var(--accent);
+}
+
+.fe__control:disabled {
+  color: var(--text-2);
+}
+
+.fe__control--op {
+  width: auto;
+}
+
+.fe__unit {
+  flex: none;
+  color: var(--text-2);
+}
+
+.fe__hint {
+  font-size: var(--fs-11);
+  color: var(--text-2);
+}
+
+.fe__error {
+  color: var(--danger);
+}
+
+.fe__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--sp-2);
+  padding-top: var(--sp-1);
+}
+
+.fe__btn {
+  height: var(--chip-h);
+  padding: 0 var(--sp-3);
+  background: transparent;
+  border: var(--border) solid var(--line);
+  border-radius: var(--radius);
+  font-size: var(--fs-12);
+  color: var(--text-2);
+  transition:
+    color var(--dur) var(--ease),
+    border-color var(--dur) var(--ease);
+}
+
+.fe__btn:hover {
+  color: var(--text);
+  border-color: var(--line-strong);
+}
+
+.fe__btn--primary {
+  background: var(--surface-2);
+  border-color: var(--line-strong);
+  color: var(--text);
+}
+
+.fe__btn--primary:hover {
+  border-color: var(--accent);
+}
+
+.fe__btn:disabled {
+  cursor: default;
+  color: var(--text-3);
+}

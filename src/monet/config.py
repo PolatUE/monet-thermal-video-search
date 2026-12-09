@@ -18,3 +18,6 @@ for _d in (OUTPUT_DIR, REPORT_DIR):
         raise RuntimeError(f"Çıktı klasörü ham veri altında olamaz: {_d}")
 
 INDEX_DIR = OUTPUT_DIR / "index"   # model başına embedding indeksleri: index/<model_adı>/
+VIDEOS_DIR = OUTPUT_DIR / "videos"  # klip başına bir MP4: videos/<klip>.mp4
+THUMBS_DIR = OUTPUT_DIR / "thumbs"  # segment küçük resimleri: thumbs/<klip>_<seg>.jpg
+WEB_DIST_DIR = PROJECT_DIR / "web" / "dist"  # derlenmiş arayüz (cd web; npm run build): index.html + assets/

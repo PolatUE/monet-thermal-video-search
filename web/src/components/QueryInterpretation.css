@@ -1,0 +1,226 @@
+.qi {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.qi__row {
+  display: grid;
+  grid-template-columns: var(--label-col) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--sp-3);
+  min-height: var(--chip-h);
+}
+
+.qi__label {
+  font-size: var(--fs-12);
+  color: var(--text-2);
+}
+
+.qi__query-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: var(--sp-3);
+  min-width: 0;
+}
+
+.qi__query {
+  margin: 0;
+  font-size: var(--fs-13);
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+/* Original query in direct mode, or a translated query: muted, no highlights. */
+.qi__query--stale {
+  color: var(--text-3);
+}
+
+.qi__span {
+  background: var(--accent-tint);
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--accent-line);
+  text-decoration-thickness: var(--underline);
+  text-underline-offset: var(--sp-1);
+  border-radius: var(--radius-sm);
+  transition:
+    background-color var(--dur) var(--ease),
+    text-decoration-color var(--dur) var(--ease);
+}
+
+.qi__span--active {
+  background: var(--accent-tint-strong);
+  text-decoration-color: var(--accent);
+}
+
+.qi__link {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-size: var(--fs-12);
+  color: var(--text-2);
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: var(--sp-1);
+  transition: color var(--dur) var(--ease);
+}
+
+.qi__link:hover {
+  color: var(--text);
+}
+
+.qi__visual {
+  width: 100%;
+  max-width: var(--visual-max);
+  height: var(--chip-h);
+  padding: 0 var(--sp-2);
+  background: var(--surface-2);
+  border: var(--border) solid var(--line);
+  border-radius: var(--radius);
+  font-size: var(--fs-13);
+  color: var(--text);
+  outline: none;
+  transition: border-color var(--dur) var(--ease);
+}
+
+.qi__visual::placeholder {
+  color: var(--text-3);
+}
+
+.qi__visual:hover {
+  border-color: var(--line-strong);
+}
+
+.qi__visual:focus-visible {
+  border-color: var(--accent);
+}
+
+.qi__chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: var(--chip-h);
+  border: var(--border) solid var(--line);
+  border-radius: var(--radius);
+  font-size: var(--fs-12);
+  color: var(--text);
+  background: var(--surface);
+  transition:
+    border-color var(--dur) var(--ease),
+    background-color var(--dur) var(--ease);
+}
+
+/* Filter from the query: same tint as the span highlight. User filter: neutral background. */
+.chip--query {
+  background: var(--accent-tint);
+  border-color: var(--accent-line);
+}
+
+.chip--user {
+  background: var(--surface-2);
+}
+
+.chip--user:hover {
+  border-color: var(--line-strong);
+}
+
+/* While hovering the matching words in the query. */
+.chip--linked {
+  background: var(--accent-tint-strong);
+  border-color: var(--accent);
+}
+
+.chip__label {
+  height: 100%;
+  padding: 0 var(--sp-1) 0 var(--sp-2);
+  border: 0;
+  background: transparent;
+  font-size: var(--fs-12);
+  color: inherit;
+  white-space: nowrap;
+  border-radius: var(--radius) 0 0 var(--radius);
+}
+
+/* No backend label yet (new or edited filter): raw condition text, muted until answered. */
+.chip__label--raw {
+  font-size: var(--fs-11);
+  color: var(--text-3);
+}
+
+.chip__label:disabled {
+  cursor: default;
+}
+
+.chip__remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--chip-h);
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text-2);
+  font-size: var(--fs-13);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  transition: color var(--dur) var(--ease);
+}
+
+.chip__remove:hover {
+  color: var(--text);
+}
+
+.qi__add-wrap {
+  position: relative;
+}
+
+.qi__add {
+  height: var(--chip-h);
+  padding: 0 var(--sp-2);
+  border: var(--border) dashed var(--line-strong);
+  border-radius: var(--radius);
+  background: transparent;
+  font-size: var(--fs-12);
+  color: var(--text-2);
+  transition:
+    color var(--dur) var(--ease),
+    border-color var(--dur) var(--ease);
+}
+
+.qi__add:hover:not(:disabled) {
+  color: var(--text);
+  border-color: var(--text-3);
+}
+
+.qi__add:disabled {
+  cursor: default;
+  color: var(--text-3);
+}
+
+.qi__skeleton {
+  display: inline-block;
+  height: var(--chip-h);
+  background: var(--skeleton);
+  border-radius: var(--radius);
+}
+
+.qi__skeleton--input {
+  width: 100%;
+  max-width: var(--visual-max);
+}
+
+.qi__skeleton--chip {
+  width: var(--skeleton-chip-w);
+}

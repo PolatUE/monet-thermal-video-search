@@ -1,0 +1,180 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: var(--surface);
+  border: var(--border) solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color var(--dur) var(--ease);
+}
+
+.card:hover {
+  border-color: var(--line-strong);
+}
+
+/* Selected card: 1 px amber border. */
+.card--selected,
+.card--selected:hover {
+  border-color: var(--accent);
+}
+
+/* Keyboard focus differs from selection: an offset ring outside the border. */
+.card:focus-visible {
+  outline: var(--focus-w) solid var(--accent);
+  outline-offset: var(--focus-w);
+}
+
+.card__media {
+  position: relative;
+  aspect-ratio: var(--thumb-ratio);
+  background: var(--media-bg);
+}
+
+/* No filter on the thermal image. */
+.card__thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.card__fallback {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-1);
+  width: 100%;
+  height: 100%;
+  background: var(--bg);
+  font-size: var(--fs-12);
+  color: var(--text-2);
+}
+
+/* Small badges over the image: rank on the left, "no telemetry" on the right. */
+.card__badge {
+  position: absolute;
+  top: var(--sp-2);
+  padding: 0 var(--sp-1);
+  background: var(--bg);
+  border-radius: var(--radius-sm);
+  font-size: var(--fs-11);
+  line-height: var(--lh-base);
+}
+
+.card__badge--rank {
+  left: var(--sp-2);
+  color: var(--text);
+}
+
+.card__badge--tag {
+  right: var(--sp-2);
+  color: var(--text-2);
+}
+
+.card__body {
+  display: flex;
+  flex-direction: column;
+  border-top: var(--border) solid var(--line);
+}
+
+.card__head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  padding: var(--sp-2) var(--sp-3);
+}
+
+.card__line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2);
+  min-width: 0;
+}
+
+.card__clip {
+  font-weight: var(--fw-semibold);
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.card__range,
+.card__time {
+  font-size: var(--fs-12);
+  color: var(--text-2);
+  white-space: nowrap;
+}
+
+.card__score {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-size: var(--fs-12);
+}
+
+.card__score-value {
+  font-weight: var(--fw-medium);
+  color: var(--text);
+}
+
+.card__bar {
+  position: relative;
+  width: var(--score-bar-w);
+  height: var(--score-bar-h);
+  background: var(--line);
+}
+
+.card__bar-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: var(--accent);
+}
+
+/*
+ * Telemetry: numeric fields from meta. Column width follows content (labels are the same on
+ * every card, a column is at least --metric-min-w), so columns line up across cards; spare
+ * space goes between columns. When space runs out columns shrink and labels end in "…".
+ */
+.card__metrics {
+  display: grid;
+  grid-template-columns: repeat(var(--metric-cols), minmax(0, max-content));
+  justify-content: space-between;
+  gap: var(--sp-2) var(--sp-3);
+  margin: 0;
+  padding: var(--sp-2) var(--sp-3) var(--sp-3);
+  border-top: var(--border) solid var(--line);
+}
+
+.card__metric {
+  display: flex;
+  flex-direction: column;
+  gap: var(--metric-label-gap);
+  min-width: min(var(--metric-min-w), 100%);
+}
+
+.card__metric-label {
+  font-size: var(--fs-11);
+  line-height: var(--lh-tight);
+  color: var(--text-2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.card__more-fields {
+  align-self: flex-end;
+  margin-top: calc(var(--sp-2) * -1);
+  padding: 0 var(--sp-3) var(--sp-2);
+  font-size: var(--fs-11);
+  color: var(--text-2);
+}
+
+.card__metric-value {
+  margin: 0;
+  font-size: var(--fs-12);
+  line-height: var(--lh-tight);
+}

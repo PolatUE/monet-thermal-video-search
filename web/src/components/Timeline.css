@@ -1,0 +1,76 @@
+.tl {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+}
+
+.tl--empty {
+  font-size: var(--fs-12);
+  color: var(--text-2);
+}
+
+.tl__skeleton {
+  display: block;
+  height: var(--tl-h);
+  background: var(--skeleton);
+  border-radius: var(--radius-sm);
+}
+
+.tl__track {
+  position: relative;
+  height: var(--tl-h);
+  background: var(--surface-2);
+  border: var(--border) solid var(--line);
+  border-radius: var(--radius-sm);
+}
+
+/* Other loaded results from the same clip: grey; a click switches to that result. */
+.tl__marker {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  min-width: var(--tl-marker-min);
+  padding: 0;
+  border: 0;
+  background: var(--text-3);
+  transition: background-color var(--dur) var(--ease);
+}
+
+.tl__marker:hover {
+  background: var(--text-2);
+}
+
+/* Selected segment. */
+.tl__segment {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  min-width: var(--tl-marker-min);
+  background: var(--accent);
+  pointer-events: none;
+}
+
+/* Current playback position: thin line. */
+.tl__playhead {
+  position: absolute;
+  top: calc(var(--sp-1) * -1);
+  bottom: calc(var(--sp-1) * -1);
+  left: 0;
+  width: var(--border);
+  background: var(--text);
+  pointer-events: none;
+}
+
+.tl__scale {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--fs-11);
+  color: var(--text-2);
+}
+
+/* Seek surface: fills the track under the markers; a click jumps to that clip position. */
+.tl__seek {
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+}

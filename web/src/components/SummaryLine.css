@@ -1,0 +1,14 @@
+.summary {
+  margin: 0;
+  font-size: var(--fs-12);
+  color: var(--text-2);
+}
+
+.summary__num {
+  font-weight: var(--fw-medium);
+  color: var(--text);
+}
+
+.summary__sep {
+  margin: 0 var(--sp-2);
+}

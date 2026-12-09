@@ -1,0 +1,16 @@
+{
+  "query": "vehicle on the runway after sunset",
+  "translated_query": null,
+  "visual_query": "vehicle on the runway",
+  "filters": [
+    { "field": "sun_elev_deg", "op": "<", "value": 0, "label": "Sun elevation < 0°", "source": "query", "span": [22, 34] }
+  ],
+  "total": 383,
+  "candidates": 3,
+  "took_ms": 37,
+  "results": [
+    { "rank": 1, "score": 0.2412, "clip": "runway_02_p6", "seg": 2, "video_url": "/videos/runway_02_p6.mp4", "start_sec": 10.0, "end_sec": 15.04, "thumbnail_url": "/thumbs/runway_02_p6_2.jpg", "captured_at_utc": "2022-12-13T15:22:31Z", "utc_offset_min": 120, "sequence": "runway_02", "scene": "runway", "altitude_m": null, "pitch_deg": null, "sun_elev_deg": -9.41 },
+    { "rank": 2, "score": 0.2398, "clip": "runway_02_p7", "seg": 0, "video_url": "/videos/runway_02_p7.mp4", "start_sec": 0.0, "end_sec": 5.04, "thumbnail_url": "/thumbs/runway_02_p7_0.jpg", "captured_at_utc": "2022-12-13T15:23:40Z", "utc_offset_min": 120, "sequence": "runway_02", "scene": "runway", "altitude_m": null, "pitch_deg": null, "sun_elev_deg": -9.58 },
+    { "rank": 3, "score": 0.2371, "clip": "runway_02_p4", "seg": 3, "video_url": "/videos/runway_02_p4.mp4", "start_sec": 15.04, "end_sec": 20.0, "thumbnail_url": "/thumbs/runway_02_p4_3.jpg", "captured_at_utc": "2022-12-13T15:20:58Z", "utc_offset_min": 120, "sequence": "runway_02", "scene": "runway", "altitude_m": null, "pitch_deg": null, "sun_elev_deg": -9.12 }
+  ]
+}

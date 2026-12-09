@@ -1,0 +1,89 @@
+/*
+ * Design tokens. Every color, type, spacing and size value is defined here;
+ * component stylesheets use only these variables.
+ * Dark theme only; a light theme would redefine the color block under its own selector.
+ */
+:root {
+  /* Color */
+  --bg: #0e0f11;
+  --surface: #15171a;
+  --surface-2: #1c1f23;
+  --line: #26292e;
+  --line-strong: #33373d; /* focused / hovered input border */
+  /* Contrast (bg / surface / surface-2): */
+  --text: #e6e7e9; /* 15.5 / 14.5 / 13.4 : 1 */
+  --text-2: #8b9099; /* 6.0 / 5.6 / 5.2 : 1 */
+  --text-3: #7f848e; /* 5.1 / 4.8 / 4.4 : 1 - muted but readable (placeholder, "—", original query) */
+  --accent: #f2a33a;
+  --accent-tint: rgba(242, 163, 58, 0.12); /* span highlight and query-sourced chip background */
+  --accent-line: rgba(242, 163, 58, 0.55); /* span underline */
+  --accent-tint-strong: rgba(242, 163, 58, 0.24); /* span <-> chip hover link */
+  --danger: #e5484d;
+  --danger-tint: rgba(229, 72, 77, 0.14); /* server error band background */
+  --media-bg: #000000; /* thumbnail box; the thermal image stays the brightest element */
+  --skeleton: var(--surface-2);
+  --shadow-menu: 0 4px 12px rgba(0, 0, 0, 0.4);
+  --backdrop: rgba(0, 0, 0, 0.5); /* shortcut list backdrop (no blur) */
+
+  /* Type */
+  --font-sans: "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --fs-11: 11px;
+  --fs-12: 12px;
+  --fs-13: 13px;
+  --fs-15: 15px;
+  --fs-18: 18px;
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --lh-tight: 1.25;
+  --lh-base: 1.45;
+
+  /* Spacing (4 px base) */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-6: 24px;
+  --sp-8: 32px;
+
+  /* Shape */
+  --radius: 4px;
+  --radius-sm: 2px;
+  --border: 1px;
+  --unit-gap: var(--sp-1); /* between value and unit ("100 m") */
+  --metric-label-gap: var(--sp-1); /* between a card metric label and its value */
+  --metric-min-w: 56px; /* narrowest card metric column ("119.5 m" fits) */
+  --underline: 1px;
+  --focus-w: 2px; /* keyboard focus ring */
+
+  /* Component sizes */
+  --topbar-h: 36px;
+  --search-h: 40px;
+  --search-tools-w: 104px; /* EN | TR switch and "/" hint inside the search box */
+  --chip-h: 24px;
+  --kbd-h: 18px;
+  --label-col: 96px; /* query interpretation label column */
+  --visual-max: 560px; /* widest visual query field */
+  --score-bar-w: 48px;
+  --skeleton-chip-w: 112px;
+  --score-bar-h: 2px;
+  --thumb-ratio: 4 / 3;
+  --content-max: 2400px;
+  --popover-w: 300px; /* filter editor */
+  --panel-w: clamp(400px, 30vw, 560px); /* side panel: 560 at 1920, ~410 at 1366 */
+  --card-min-w: 340px; /* narrowest card with the panel open: 3 columns at 1920, 2 at 1366 */
+  --dp-key-col: 120px; /* panel metadata key column */
+  --toggle-w: 80px; /* play / pause button */
+  --help-w: 400px; /* shortcut list */
+  --help-key-col: 128px;
+  --tl-h: 16px; /* timeline height */
+  --tl-marker-min: 2px; /* narrowest timeline marker */
+  --fe-label-col: 64px; /* filter editor label column */
+  --z-popover: 10;
+  --z-band: 20;
+
+  /* Motion (functional only, at most 150 ms) */
+  --dur: 120ms;
+  --ease: ease-out;
+}

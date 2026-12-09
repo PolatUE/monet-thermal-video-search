@@ -1,0 +1,18 @@
+{
+  "query": null,
+  "translated_query": null,
+  "visual_query": "",
+  "filters": [
+    { "field": "altitude_m", "op": ">=", "value": 110, "label": "Altitude ≥ 110 m", "source": "user", "span": null }
+  ],
+  "total": 383,
+  "candidates": 5,
+  "took_ms": 19,
+  "results": [
+    { "rank": 1, "score": null, "clip": "dirtroad_05_p1", "seg": 70, "video_url": "/videos/dirtroad_05_p1.mp4", "start_sec": 350.0, "end_sec": 355.04, "thumbnail_url": "/thumbs/dirtroad_05_p1_70.jpg", "captured_at_utc": "2022-12-15T13:00:19Z", "utc_offset_min": 120, "sequence": "dirtroad_05", "scene": "dirtroad", "altitude_m": 119.5, "pitch_deg": -20.0, "sun_elev_deg": 14.65 },
+    { "rank": 2, "score": null, "clip": "dirtroad_06_p1", "seg": 30, "video_url": "/videos/dirtroad_06_p1.mp4", "start_sec": 150.0, "end_sec": 155.04, "thumbnail_url": "/thumbs/dirtroad_06_p1_30.jpg", "captured_at_utc": "2022-12-15T13:22:47Z", "utc_offset_min": 120, "sequence": "dirtroad_06", "scene": "dirtroad", "altitude_m": 118.0, "pitch_deg": -20.0, "sun_elev_deg": 11.56 },
+    { "rank": 3, "score": null, "clip": "dirtroad_07_p1", "seg": 40, "video_url": "/videos/dirtroad_07_p1.mp4", "start_sec": 200.0, "end_sec": 205.04, "thumbnail_url": "/thumbs/dirtroad_07_p1_40.jpg", "captured_at_utc": "2022-12-15T13:38:42Z", "utc_offset_min": 120, "sequence": "dirtroad_07", "scene": "dirtroad", "altitude_m": 120.0, "pitch_deg": -45.0, "sun_elev_deg": 8.96 },
+    { "rank": 4, "score": null, "clip": "dirtroad_07_p1", "seg": 41, "video_url": "/videos/dirtroad_07_p1.mp4", "start_sec": 205.04, "end_sec": 210.0, "thumbnail_url": "/thumbs/dirtroad_07_p1_41.jpg", "captured_at_utc": "2022-12-15T13:38:47Z", "utc_offset_min": 120, "sequence": "dirtroad_07", "scene": "dirtroad", "altitude_m": 120.0, "pitch_deg": -45.0, "sun_elev_deg": 8.94 },
+    { "rank": 5, "score": null, "clip": "dirtroad_07_p1", "seg": 44, "video_url": "/videos/dirtroad_07_p1.mp4", "start_sec": 220.0, "end_sec": 225.04, "thumbnail_url": "/thumbs/dirtroad_07_p1_44.jpg", "captured_at_utc": "2022-12-15T13:39:02Z", "utc_offset_min": 120, "sequence": "dirtroad_07", "scene": "dirtroad", "altitude_m": 120.0, "pitch_deg": -45.0, "sun_elev_deg": 8.88 }
+  ]
+}

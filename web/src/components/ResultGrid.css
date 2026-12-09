@@ -1,0 +1,98 @@
+/* 4 columns with the panel closed. */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--sp-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/*
+ * With the panel open the column count follows the remaining width: a card is at least
+ * --card-min-w. That gives 3 columns at 1920 and 2 at 1366 (no media query; the panel width
+ * is a token too).
+ */
+.grid--with-panel {
+  grid-template-columns: repeat(auto-fill, minmax(var(--card-min-w), 1fr));
+}
+
+.grid__item {
+  min-width: 0;
+}
+
+.skeleton-card {
+  background: var(--surface);
+  border: var(--border) solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.skeleton-card__media {
+  aspect-ratio: var(--thumb-ratio);
+  background: var(--skeleton);
+}
+
+.skeleton-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  padding: var(--sp-3);
+}
+
+.skeleton-card__line {
+  display: block;
+  width: 50%;
+  height: var(--fs-11);
+  background: var(--skeleton);
+  border-radius: var(--radius-sm);
+}
+
+.skeleton-card__line--wide {
+  width: 80%;
+}
+
+.loadmore {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-2);
+  padding-top: var(--sp-2);
+}
+
+.loadmore__btn {
+  height: var(--search-h);
+  padding: 0 var(--sp-6);
+  background: var(--surface);
+  border: var(--border) solid var(--line);
+  border-radius: var(--radius);
+  font-size: var(--fs-13);
+  color: var(--text);
+  transition:
+    border-color var(--dur) var(--ease),
+    background-color var(--dur) var(--ease);
+}
+
+.loadmore__btn:hover:not(:disabled) {
+  background: var(--surface-2);
+  border-color: var(--line-strong);
+}
+
+.loadmore__btn:disabled {
+  cursor: default;
+  color: var(--text-2);
+}
+
+.loadmore__btn .num {
+  font-weight: var(--fw-medium);
+}
+
+.loadmore__sep {
+  margin: 0 var(--sp-2);
+  color: var(--text-2);
+}
+
+.loadmore__error {
+  font-size: var(--fs-12);
+  color: var(--danger);
+}

@@ -1,0 +1,119 @@
+.dp {
+  position: sticky;
+  top: var(--sp-4);
+  display: flex;
+  flex-direction: column;
+  width: var(--panel-w);
+  max-height: calc(100vh - var(--sp-8));
+  background: var(--surface);
+  border: var(--border) solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.dp__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2);
+  min-height: var(--topbar-h);
+  padding: 0 var(--sp-2) 0 var(--sp-3);
+  border-bottom: var(--border) solid var(--line);
+  flex: none;
+}
+
+.dp__title {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--sp-2);
+  min-width: 0;
+  font-weight: var(--fw-semibold);
+  color: var(--text);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.dp__seg {
+  font-size: var(--fs-12);
+  font-weight: var(--fw-regular);
+  color: var(--text-2);
+}
+
+.dp__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--chip-h);
+  height: var(--chip-h);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius);
+  background: transparent;
+  font-size: var(--fs-15);
+  color: var(--text-2);
+  transition:
+    color var(--dur) var(--ease),
+    background-color var(--dur) var(--ease);
+}
+
+.dp__close:hover {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.dp__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+  padding: var(--sp-3);
+  overflow-y: auto;
+}
+
+.dp__table {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  border-top: var(--border) solid var(--line);
+}
+
+.dp__row {
+  display: grid;
+  grid-template-columns: var(--dp-key-col) minmax(0, 1fr);
+  align-items: baseline;
+  gap: var(--sp-3);
+  padding: var(--sp-1) 0;
+  border-bottom: var(--border) solid var(--line);
+  font-size: var(--fs-12);
+}
+
+.dp__key {
+  color: var(--text-2);
+}
+
+.dp__value {
+  margin: 0;
+  text-align: right;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.dp__value .num {
+  font-weight: var(--fw-medium);
+}
+
+.dp__time {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--sp-2);
+}
+
+.dp__offset.num {
+  font-size: var(--fs-11);
+  font-weight: var(--fw-regular);
+  color: var(--text-2);
+}
+
+.dp__unknown {
+  color: var(--text-3);
+}
